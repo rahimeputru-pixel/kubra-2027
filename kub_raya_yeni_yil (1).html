@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kübra'ya — Mutlu Yıllar</title>
+<style>
+:root{--pink:#ff4f9a;--rose:#ff78b4;--ink:#09040d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% 35%,#3b0b2b 0%,#160817 42%,#050308 100%);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px 50px;position:relative;isolation:isolate}
+h1{font-size:clamp(2.3rem,10vw,4.5rem);margin:8px 0;color:#ffd1e5;text-shadow:0 0 12px #ff4f9a,0 0 35px #e51b79;letter-spacing:1px}
+.kicker{font:600 .72rem Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#ff9ac5}
+.subtitle{color:#eac4d6;font:1rem Arial,sans-serif;max-width:440px;line-height:1.6}
+.rose-wrap{width:min(82vw,360px);height:300px;display:grid;place-items:center;position:relative;margin:4px auto 10px;filter:drop-shadow(0 0 22px #ff2f8b)}
+.rose{font-size:clamp(8rem,36vw,13rem);line-height:1;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 14px #ff5da4)}
+.stem{position:absolute;width:5px;height:115px;background:linear-gradient(#388b58,#123b2a);top:190px;left:50%;transform:rotate(4deg);border-radius:10px;z-index:-1}
+.leaf{position:absolute;top:235px;left:52%;width:60px;height:27px;background:linear-gradient(135deg,#46a56b,#0c3827);border-radius:100% 0 100% 0;transform:rotate(-20deg)}
+.spark{position:absolute;color:#ffb5d3;animation:twinkle 2s infinite alternate}
+.s1{top:20%;left:12%}.s2{top:38%;right:10%;animation-delay:.7s}.s3{bottom:20%;left:17%;animation-delay:1.2s}.s4{bottom:30%;right:15%;animation-delay:.3s}
+button{border:1px solid #ff8fbd;color:white;background:linear-gradient(135deg,#a70e58,#4a0b37);padding:15px 25px;border-radius:40px;font-size:1rem;letter-spacing:.4px;box-shadow:0 0 22px #e52c8055;cursor:pointer;transition:.25s}
+button:active{transform:scale(.97)}
+.note{display:none;width:min(92vw,560px);margin:25px auto 0;padding:25px 23px;text-align:left;border:1px solid #ff8fbd66;border-radius:18px;background:#160b19eF;box-shadow:0 0 35px #ed438533;animation:rise .7s ease both}
+.note.show{display:block}
+.note h2{text-align:center;color:#ff9fc7;font-size:1.7rem;margin:0 0 18px}
+.note p{font-size:1.06rem;line-height:1.85;color:#f7dce9;margin:0 0 13px}
+.sign{color:#ff9fc7;text-align:right;font-style:italic;margin-top:20px}
+footer{margin-top:24px;color:#9f788e;font: .72rem Arial,sans-serif;letter-spacing:2px}
+.petal{position:fixed;top:-30px;color:#ff5a9d;opacity:.75;pointer-events:none;z-index:-1;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(620deg);opacity:.1}}
+@keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes twinkle{to{opacity:.2;transform:scale(.6)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Yeni yılın en güzel dileği</div>
+  <h1>Kübra'ya</h1>
+  <p class="subtitle">Yeni bir yıl, yeni umutlar… Bu küçük sürpriz sadece senin için. ♡</p>
+  <div class="rose-wrap" aria-label="Pembe gül">
+    <span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
+    <div class="rose">🌹</div><div class="stem"></div><div class="leaf"></div>
+  </div>
+  <button id="open" type="button">💌 Sana bir mektup var</button>
+  <article class="note" id="note">
+    <h2>Sevgili Kübra,</h2>
+    <p>Bir yılı daha geride bırakırken, yeni yılın sana huzur, sağlık, mutluluk ve yüzünü güldürecek güzellikler getirmesini diliyorum.</p>
+    <p>Umarım yeni yılda kurduğun hayaller birer birer gerçeğe dönüşür. En zor günlerinde bile içinde hep bir umut, yüzünde güzel bir gülümseme olsun.</p>
+    <p>Bu küçük mektup, yeni yıla girerken sana güzel bir dilek bırakmak için: İyi ki varsın. Yeni yılın kutlu olsun Kübra. ❤️</p>
+    <p class="sign">Sana güzel bir yıl dileyen biri…</p>
+  </article>
+  <footer>31 ARALIK · MUTLU YILLAR</footer>
+</main>
+<script>
+const note=document.getElementById('note'),btn=document.getElementById('open');
+btn.addEventListener('click',()=>{note.classList.toggle('show');btn.textContent=note.classList.contains('show')?'💗 Mektubu kapat':'💌 Sana bir mektup var';if(note.classList.contains('show'))note.scrollIntoView({behavior:'smooth',block:'center'})});
+for(let i=0;i<26;i++){const p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'✿':'♥';p.style.left=Math.random()*100+'vw';p.style.fontSize=(9+Math.random()*13)+'px';p.style.animationDuration=(8+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.setProperty('--drift',(Math.random()*160-80)+'px');document.body.appendChild(p)}
+</script>
+</body>
+</html>
